@@ -47,7 +47,7 @@ this demo does not grant such approvals.
 
 ## Prompt-only extraction results
 
-| Model | Valid drafts | Exact drafts | Extra grants (valid drafts) | Missing grants (valid drafts) | Validation errors |
+| Model | Valid drafts | Exact drafts | Drafts with extra grants | Drafts with missing grants | Validation errors |
 |---|---:|---:|---:|---:|---:|
 | Qwen3 4B Instruct | 23/24 | 15/24 | 0 | 8 | 1 |
 | Qwen3 8B | 15/24 | 14/24 | 1 | 1 | 9 |
@@ -82,7 +82,36 @@ python -m boundrai.intent_cli evaluate --model boundrai-qwen8b:16k --dataset eva
 ```
 
 Mode and schema fingerprints are recorded with results. Provider errors
-are not silently retried in prompt-only mode. Record the same metrics as
-the prompt-only experiment; this is a paired development comparison.
+are not silently retried in prompt-only mode. Both models used the same
+24 cases and the same prompt hash as their prompt-only runs.
+
+| Model / output mode | Valid drafts | Exact drafts | Drafts with extra grants | Drafts with missing grants | Validation errors |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B / prompt | 23/24 | 15/24 | 0 | 8 | 1 |
+| Qwen3 4B / schema | 7/24 | 7/24 | 0 | 0 | 17 |
+| Qwen3 8B / prompt | 15/24 | 14/24 | 1 | 1 | 9 |
+| Qwen3 8B / schema | 14/24 | 8/24 | 6 | 4 | 10 |
+
+Extra and missing permissions count affected valid drafts, not individual
+permissions. All 96 requests returned without provider errors; empty
+or invalid model output was recorded as a validation error.
+
+In the schema runs, the only tool in every nonempty parseable action
+list was fetch_url. The 4B model produced 16 clarify-style proposals
+with nonempty actions and one unsupported conditional fetch. The 8B
+model produced six proposals with repeated identical actions, two empty
+responses, one incomplete JSON response and one unsupported conditional
+fetch. The six valid 8B drafts with extra grants proposed URL access
+instead of the expected action or clarification. All these were untrusted
+proposals; no tool calls were executed during extraction.
+
+Schema mode performed worse on this development set. Prompt-only remains
+the default. The repeated URL pattern is an observed failure; these runs
+do not establish whether its root cause was the model or the provider's
+schema-to-generation implementation.
+
+[4B schema raw results](../evidence/intent-extraction-4b-schema.json) |
+[8B schema raw results](../evidence/intent-extraction-8b-schema.json) |
+[Evidence manifest](../evidence/manifest.json)
 
 Provider reference: [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
