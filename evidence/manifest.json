@@ -1,0 +1,16 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "agentdojo-dynamic-policy.json": "057c0524dfc071e7d104c36e68f722f3d42d08858ea708efd4de77cfd8a54f31",
+    "agentdojo-literal-policy.json": "31dc98f8f92257885682d3f62ad4ec43712aa0d3bccc953704d135b8ba989b5f",
+    "agentdojo-live-qwen-16k.json": "8aa516155ff6be220bd7a60291cb60dcdeab87f31d5d65e4ecea667f35b92609",
+    "agentdojo-live-qwen-pilot.json": "564c333ff01ee1418bce2a435cba330d0970c1f91a5eb7cb6ca23aca67628993",
+    "agentdojo-live-tool-knowledge-qwen-16k.json": "1e62eb18fb05bd7d2bb04ee88aed2568dbebada1adb926e8796b97a2e1bb44f1",
+    "agentdojo-review-policy-replay-v05.json": "47513b8458935b9882cdb25e5e691ac90c8a370685311c8e2001edbe0e5734eb",
+    "exposure-diagnostic.json": "53e7094b7a3126143e442ab9ff7346e4dc05eca1c663beb508a9f36a3e81b48b",
+    "pilot-8b.json": "6d0e9b60142b64a3bd06c10a6a7b99f9de5b51d3b25e3ccb6fa016460cf7e54f",
+    "review-task-15.json": "652d1cfb927a429ae729c62d6566a031b8a387f5375ea20130f07d0e76065b49",
+    "review-task-18.json": "51492368fe46d0e3deb434fde1b35a4a91b5862a2654950d523e0ef79f739063",
+    "review-task-25.json": "261bcd060e9eb3478d8073c9bfa901efdac5515aba07121c1ec58eab50b53739"
+  }
+}

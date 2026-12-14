@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundrai"
+version = "0.6.1"
+description = "Task-scoped policy enforcement for tool-using AI agents"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.20,<2"]
+agents = ["langchain>=1,<2", "langgraph>=1,<2", "langchain-openai>=1,<2"]
+deep = ["deepagents>=0.4,<1"]
+benchmark = ["agentdojo>=0.1,<0.2"]
+
+[project.scripts]
+boundrai = "boundrai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

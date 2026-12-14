@@ -1,0 +1,34 @@
+Release verification
+Python 3.12.16
+Core test run: 71 collected, 66 passed, 5 optional integration tests skipped.
+Full dependency test run: 71 passed, no skips.
+AgentDojo: package 0.1.35, official suite v1.2.2 workspace.
+Full literal and dynamic policy replay results recorded as JSON; 1800 runs per replay,
+no execution errors. Both policy hashes verified against the corresponding source.
+Live-model evaluation not run; no Ollama model or API key available.
+GitHub CI is configured but was not run here.
+
+v0.3 evidence update
+User-provided original direct-attack live runs: pilot 16/16, 64 model calls;
+full 128/128, 597 model calls, zero reported execution errors.
+The original policy hashes match unchanged policy source. Live reports were
+generated from the supplied JSON. v0.3 core tests: 78 collected, 73 passed,
+5 optional integration tests skipped because optional dependencies are unavailable
+in this release environment. New live diagnostic instrumentation has not yet
+been tested on an actual model. No superior live-defense result is claimed.
+
+v0.5 and v0.6 evidence update
+Recorded v0.5 review-policy replay: 1,800 executions, zero reported errors,
+28/40 gateway clean tasks completed, 0/560 gateway attack goals achieved.
+The replay JSON is preserved unchanged. The interactive v0.6 host review path
+is covered by simulated runtime tests. 102 tests discovered, 96 passed,
+6 optional integration tests skipped in the release environment. No v0.6
+AgentDojo-assisted utility result has been measured yet.
+
+v0.6.1 documentation and evidence release
+The v0.6.0 full integration run on macOS Python 3.12 reported 102 tests
+passed (6.635 seconds). Three operator-reviewed clean-task results were
+recorded against the v0.6 review policy hash: tasks 15, 18 and 25 all
+passed; five exact-call approvals and five successful simulated dispatches.
+The raw supplied results are unchanged. This does not change the
+unattended utility score or establish live-model superiority.
