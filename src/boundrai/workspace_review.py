@@ -77,6 +77,8 @@ class ReviewPolicy(DynamicPolicy):
         super().observe(tool, args, result)
 
     def reviewable(self, tool, args, reason):
+        if self.scope.condition != "none":
+            return False
         if tool not in self.scope.tools or not self.scope.write_enabled:
             return False
         if tool in self.spent and not (tool == "send_email" and self.reviewed_recipients):

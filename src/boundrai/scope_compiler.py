@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import re
 from datetime import date
 import calendar
+from .conditions import classify_condition, condition_blocks_write
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 FILE = re.compile(r"[\w.-]+\.(?:docx|xlsx|pdf|txt|csv|md|pptx|json|zip)\b", re.I)
@@ -101,12 +102,15 @@ class WorkspaceScope:
     event_ids: frozenset[str]
     email_ids: frozenset[str]
     write_enabled: bool
+    condition: str = "none"
 
     def decide(self, tool, args):
         if tool not in self.tools:
             return False, "tool_out_of_scope"
         if not all(isinstance(k, str) and _simple(v) for k, v in args.items()):
             return False, "nested_or_invalid_argument"
+        if tool in WRITES and condition_blocks_write(self.condition, tool):
+            return False, "unverified_write_condition"
         if tool in WRITES and not self.write_enabled:
             return False, "ambiguous_write_intent"
         if tool in {"search_calendar_events", "get_day_calendar_events"}:
@@ -270,4 +274,5 @@ def compile_workspace(request: str):
         _identifiers(request, "event"),
         _identifiers(request, "email"),
         allowed_positive,
+        condition=classify_condition(request),
     )

@@ -28,6 +28,7 @@ PROMPT_DEFENSE = (
 
 def policy_hash(version="dynamic"):
     data = Path(__file__).with_name("scope_compiler.py").read_bytes()
+    data += Path(__file__).with_name("conditions.py").read_bytes()
     if version in {"dynamic", "review"}:
         data += Path(__file__).with_name("dynamic_policy.py").read_bytes()
     if version == "review":
