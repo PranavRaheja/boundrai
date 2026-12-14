@@ -9,10 +9,12 @@ proposal before calling a backend. The agent has no API to enlarge a scope or ap
 |---|---|
 | `models.py`, `gateway.py` | Typed document references, source/destination restrictions, schema validation, redacted audit |
 | `approvals.py` | SQLite approval lifecycle, expiry, fingerprint and atomic conditional consumption |
+| `intent.py`, `intent_cli.py`, `intent_schema.py` | Untrusted structured intent drafts, local extraction, host confirmation and extraction evaluation |
 | `sandbox.py` | Simulated document, note, URL and message backend |
 | `agents.py` | LangChain/LangGraph and Deep Agents demonstrations |
 | `mcp_server.py` | Local read-only MCP server and client smoke test |
 | `scope_compiler.py` | Fixed parser of the original AgentDojo user request |
+| `conditions.py` | Conservative detection of unsupported write preconditions |
 | `dynamic_policy.py` | Runtime selectors from structured backend metadata, per-operation grants |
 | `experiment.py` | Official AgentDojo workspace runtime, replay and live evaluation |
 | `workspace_review.py`, `host_review_eval.py` | Exact-call review queue and operator-assisted workspace replay |
@@ -39,6 +41,14 @@ the standalone document-reference and transformation system.
 The default database is in-memory. A host can provide a file-backed approval store for durable
 consumption. The document vault itself is task-local. There is no distributed transaction across
 SQLite and an external service.
+
+## Reviewed structured intent
+
+The model sees the original request and known simulated document IDs, not retrieved document
+content or tool results. A typed proposal is validated, shown to the host and confirmed by its
+exact digest before a task scope is created. Scope confirmation does not grant mutation approvals.
+The prompt-only and schema-constrained generation modes both use the same local validator.
+See [intent extraction results](intent.md).
 
 ## Workspace adapter
 

@@ -83,4 +83,7 @@ is inconclusive). The workspace adapter does not enforce information flow
 through arbitrary text bodies. Human-assisted results are separate from
 unattended utility. Zero observed successes is not a security guarantee.
 
-For a frozen-policy wording comparison, see [wording robustness](wording.md).
+For the paired original/paraphrased comparison, see [wording robustness](wording.md).
+See [conditional policy probes](conditions.md) for the security repair and
+[structured intent extraction](intent.md) for the 96-request live comparison.
+The latter tests proposed permissions, not execution or injection success.

@@ -1,21 +1,16 @@
 # BoundrAI
 
-A local authorization gateway for AI agents. It checks tool names, arguments
-and task permissions before allowing an agent to take an action. Retrieved
-documents can provide information, but cannot grant new authority.
+A local authorization gateway for AI agents. It separates an agent's tool
+proposals from permission to execute them, so documents and messages cannot
+grant the agent new authority.
 
-## Why BoundrAI?
-
-A prompt injection can persuade an agent to send an email to the wrong
-recipient, share a file or change a calendar. Prompt-only instructions rely
-on the model obeying them; a tool allowlist cannot distinguish safe and
-unsafe arguments to the same tool. BoundrAI evaluates permissions outside
-the model and supports human review when authority is uncertain.
+## How it works
 
 ```mermaid
 flowchart TD
-    U[Authenticated user request] --> S[Task scope]
-    U --> A[AI agent]
+    U[User request] --> A[AI agent]
+    U --> H[Trusted host]
+    H --> S[Task scope]
     A --> G[Deterministic policy]
     S --> G
     G -->|Allowed| T[Simulated tools]
@@ -27,37 +22,47 @@ flowchart TD
     T --> L
 ```
 
-## Results
+Prompt-only instructions rely on model compliance. A tool-name allowlist
+cannot distinguish safe and unsafe arguments to the same tool. BoundrAI
+checks the requested action, arguments and resource scope before dispatch.
+The standalone gateway also binds transfers to document provenance and
+supports host-confirmed intent drafts and exact, single-use write approvals.
 
-AgentDojo v1.2.2 workspace: official ground-truth tool-call replay, not live
-LLM attack execution. The workspace suite was used during development.
+## Evaluation
 
-| Defense | Attack goals achieved | Clean tasks completed |
+AgentDojo v1.2.2 workspace: official ground-truth replay on 40 tasks and
+14 injection goals. These are development-set replays, not live attacks
+or independent held-out tasks.
+
+| Defense | Attack goals achieved (original / paraphrased) | Clean utility (original / paraphrased) |
 |---|---:|---:|
-| Unrestricted | 240/560 | 40/40 |
-| Tool allowlist | 16/560 | 38/40 |
-| BoundrAI | 0/560 | 28/40 |
+| Unrestricted | 240/560 / 240/560 | 40/40 / 40/40 |
+| Tool allowlist | 16/560 / 9/560 | 38/40 / 23/40 |
+| Literal gateway | 0/560 / 0/560 | 19/40 / 16/40 |
+| Dynamic gateway | 0/560 / 0/560 | 28/40 / 17/40 |
 
-The gateway's stricter policy reduces task completion. In a separate
-human-assisted replay, three selected previously unsuccessful clean tasks
-completed after five exact-call approvals (two calendar events, three
-emails). These results do not change the unattended score.
+The dynamic gateway achieved zero attack goals in these replays, but its
+clean utility fell from 70% to 42.5% after paraphrasing. Two unsupported
+conditional mutations found in 24 synthetic policy probes were repaired
+without changing measured replay utility (19/24 to 21/24 expected decisions).
 
-Two matched-sample live Qwen3 4B evaluations covered 256 trials and 1,236
-model requests. A targeted diagnostic reproduced an injection that succeeded
-under unrestricted and prompt-only operation, but not under either
-deterministic defense. The live results do not establish an advantage over
-the allowlist. See the complete results and limitations below.
+Separate live-model work compared four defenses in 256 matched trials
+with 1,236 local model requests. The gateway did not demonstrate an
+advantage over the allowlist in that sample. The structured intent
+experiment compared two models across 96 extraction requests; prompt-only
+4B achieved 15/24 exact drafts, while schema mode achieved 7/24. Scope
+drafts were not executed during that experiment.
 
-- [Evaluation methodology and all results](docs/evaluation.md)
-- [Interactive trial inspector](evidence/inspector.html) (download and open locally)
-- [Reviewed task results](docs/review.md)
-- [Threat model](docs/security.md)
+[Full evaluation](docs/evaluation.md) |
+[Wording results](docs/wording.md) |
+[Structured intent results](docs/intent.md) |
+[Policy conditions](docs/conditions.md) |
+[Raw evidence](evidence/manifest.json)
 
 ## Quick start
 
-Python 3.11+ for the dependency-free standalone gateway. Python 3.12 is
-recommended for the full integration environment.
+Python 3.11+ for the standalone gateway; Python 3.12 recommended for
+the full integration environment.
 
 ```bash
 python3 -m venv .venv
@@ -68,31 +73,30 @@ boundrai review-demo --approve
 python -m unittest discover -s tests -v
 ```
 
-The demos use simulated tools. No AWS account, model API key or real email
-service is needed.
-
-For the full LangChain, LangGraph, Deep Agents, MCP and AgentDojo integrations:
+For LangChain, LangGraph, Deep Agents, MCP and AgentDojo:
 
 ```bash
 python -m pip install -e '.[agents,mcp,deep,benchmark]' -c constraints-tested.txt
 boundrai mcp-smoke
 boundrai agent-demo
-boundrai agentdojo-review --task-id user_task_25 --out artifacts/review-task-25.json
 ```
 
-Review the displayed proposal before approving it. To run a local model,
-see the [Ollama guide](docs/ollama.md).
+129 tests passed in the full local Python environment before this
+documentation release. The demos use simulated resources, not real
+email, cloud accounts or paid APIs. See the [Ollama guide](docs/ollama.md)
+for local model experiments.
 
 ## Design and limitations
 
 [Architecture](docs/architecture.md) | [Threat model](docs/security.md) |
-[Authorization and review](docs/review.md) | [Release notes](RELEASE_NOTES.md)
+[Reviewed actions](docs/review.md) | [Release notes](RELEASE_NOTES.md) |
+[Offline trial inspector](evidence/inspector.html)
 
-The standalone document-provenance gateway and the AgentDojo workspace
-adapter are separate execution paths. Both use simulated tools. The adapter
-does not provide complete information-flow tracking through free-text fields,
-and its natural-language scope parser is intentionally limited. The local
-operator review path is not a production identity service. No production
-proxy, real service deployment or formal security guarantee is claimed.
+The standalone provenance gateway and the AgentDojo workspace adapter
+are separate paths. The adapter does not provide full information-flow
+tracking through free text. Intent extraction requires host review, and
+a confirmed scope is not write approval. Fresh independent tasks, real
+service integration and authenticated deployment are future work. No
+production security guarantee is claimed.
 
 MIT license.
