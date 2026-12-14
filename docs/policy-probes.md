@@ -24,3 +24,7 @@ revision should reject unsupported conditional mutations and investigate
 the utility failures separately. Rerun these fixed regression cases and
 preserve the earlier result; do not treat a post-fix pass as independent
 validation.
+
+The formatted-policy rerun reproduced all 24 decisions, including the two
+unsupported conditional writes and three unexpected denials. See the
+[formatted baseline](../evidence/policy-probes-before-conditions.json).

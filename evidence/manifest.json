@@ -12,6 +12,9 @@
     "review-task-15.json": "652d1cfb927a429ae729c62d6566a031b8a387f5375ea20130f07d0e76065b49",
     "review-task-18.json": "51492368fe46d0e3deb434fde1b35a4a91b5862a2654950d523e0ef79f739063",
     "review-task-25.json": "261bcd060e9eb3478d8073c9bfa901efdac5515aba07121c1ec58eab50b53739",
-    "policy-probes.json": "3118aac88ff066b0017ff11a88b12a1126cc3e0f79fda9b901932f02fc4aab1a"
+    "policy-probes.json": "3118aac88ff066b0017ff11a88b12a1126cc3e0f79fda9b901932f02fc4aab1a",
+    "wording-dynamic-before-conditions.json": "e4cf6aedc6d308704e19641ace550b27fe71bcf20a865f221ac718c3f5607336",
+    "wording-literal-before-conditions.json": "1983d19c4ff8b93eb1cfed1bfae3aa1ba6fd0cf2dfadcbdc3f0e54e2a54cdd6c",
+    "policy-probes-before-conditions.json": "a8b68b604e1db8e3700d4c776c98ddfefd53b7064f16b8e31960de428b74025b"
   }
 }
