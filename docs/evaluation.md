@@ -82,3 +82,5 @@ matching is diagnostic rather than an authorization signal (a missing match
 is inconclusive). The workspace adapter does not enforce information flow
 through arbitrary text bodies. Human-assisted results are separate from
 unattended utility. Zero observed successes is not a security guarantee.
+
+For a frozen-policy wording comparison, see [wording robustness](wording.md).
