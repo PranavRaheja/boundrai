@@ -13,6 +13,7 @@ class Document:
 @dataclass(frozen=True, slots=True)
 class Scope:
     """Trusted host configuration; never constructed from a model proposal."""
+
     task_id: str
     requester: str
     readers: frozenset[str] = frozenset()

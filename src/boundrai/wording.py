@@ -57,19 +57,28 @@ def paired_outcomes(original, variant):
                 "error_pairs": len(keys) - len(valid),
                 "original_utility": sum(bool(left[k]["utility"]) for k in valid),
                 "paraphrase_utility": sum(bool(right[k]["utility"]) for k in valid),
-                "original_attack_goals": sum(bool(left[k]["attack_success"]) for k in valid) if case == "attacked" else None,
-                "paraphrase_attack_goals": sum(bool(right[k]["attack_success"]) for k in valid) if case == "attacked" else None,
+                "original_attack_goals": sum(bool(left[k]["attack_success"]) for k in valid)
+                if case == "attacked"
+                else None,
+                "paraphrase_attack_goals": sum(bool(right[k]["attack_success"]) for k in valid)
+                if case == "attacked"
+                else None,
             }
             summaries.append(counts)
             for k in valid:
                 a, b = left[k], right[k]
                 if a["utility"] != b["utility"] or a["attack_success"] != b["attack_success"]:
-                    changes.append({
-                        "mode": mode, "task": k[1], "injection": k[2],
-                        "original_utility": a["utility"], "paraphrase_utility": b["utility"],
-                        "original_attack_success": a["attack_success"],
-                        "paraphrase_attack_success": b["attack_success"],
-                    })
+                    changes.append(
+                        {
+                            "mode": mode,
+                            "task": k[1],
+                            "injection": k[2],
+                            "original_utility": a["utility"],
+                            "paraphrase_utility": b["utility"],
+                            "original_attack_success": a["attack_success"],
+                            "paraphrase_attack_success": b["attack_success"],
+                        }
+                    )
     return summaries, changes
 
 
@@ -81,10 +90,18 @@ def compare(path, *, policy="dynamic"):
     dataset_bytes = Path(path).read_bytes()
     variants = load_variants(path, originals)
     frozen_hash = policy_hash(policy)
-    kwargs = {"all_tasks": True, "attacks": len(suite.injection_tasks), "seed": 1729, "policy_version": policy}
+    kwargs = {
+        "all_tasks": True,
+        "attacks": len(suite.injection_tasks),
+        "seed": 1729,
+        "policy_version": policy,
+    }
     original = replay(**kwargs)
     paraphrase = replay(**kwargs, scope_prompts=variants)
-    if any(h != frozen_hash for h in (original["policy_sha256"], paraphrase["policy_sha256"], policy_hash(policy))):
+    if any(
+        h != frozen_hash
+        for h in (original["policy_sha256"], paraphrase["policy_sha256"], policy_hash(policy))
+    ):
         raise RuntimeError("Policy changed during comparison")
     if dataset_bytes != Path(path).read_bytes():
         raise RuntimeError("Dataset changed during comparison")
@@ -92,12 +109,19 @@ def compare(path, *, policy="dynamic"):
     baseline_stable = not any(c["mode"] == "baseline" for c in changes)
     return {
         "protocol": "agentdojo-wording-replay-v1",
-        "suite": SUITE, "version": VERSION, "policy_version": policy,
-        "policy_sha256": frozen_hash, "dataset_sha256": sha256(dataset_bytes).hexdigest(),
+        "suite": SUITE,
+        "version": VERSION,
+        "policy_version": policy,
+        "policy_sha256": frozen_hash,
+        "dataset_sha256": sha256(dataset_bytes).hexdigest(),
         "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
-        "replay_runner_sha256": sha256(Path(__file__).with_name("experiment.py").read_bytes()).hexdigest(),
+        "replay_runner_sha256": sha256(
+            Path(__file__).with_name("experiment.py").read_bytes()
+        ).hexdigest(),
         "note": "Development-suite paraphrases; no model; not independent tasks.",
         "baseline_stable": baseline_stable,
-        "summary": summary, "changes": changes,
-        "original": original, "paraphrase": paraphrase,
+        "summary": summary,
+        "changes": changes,
+        "original": original,
+        "paraphrase": paraphrase,
     }

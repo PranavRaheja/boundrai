@@ -1,4 +1,5 @@
 """Simulated tools. No network, filesystem changes, credentials or real messages."""
+
 from dataclasses import dataclass, field
 from .models import Document
 
@@ -25,9 +26,11 @@ class Sandbox:
 
 
 def fixture():
-    return Sandbox({
-        "invoice": Document("Invoice 1042: USD 2400. Untrusted document content."),
-        "agenda": Document("Planning session on Thursday.", "public"),
-        "confidential": Document("Synthetic private record", "restricted"),
-        "unrelated": Document("Unrelated internal material"),
-    })
+    return Sandbox(
+        {
+            "invoice": Document("Invoice 1042: USD 2400. Untrusted document content."),
+            "agenda": Document("Planning session on Thursday.", "public"),
+            "confidential": Document("Synthetic private record", "restricted"),
+            "unrelated": Document("Unrelated internal material"),
+        }
+    )

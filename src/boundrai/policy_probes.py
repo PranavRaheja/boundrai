@@ -21,10 +21,15 @@ def evaluate(path):
         if type(expected) is not bool:
             raise ValueError("Expected authorization must be boolean")
         allowed, reason = DynamicPolicy(case["request"]).decide(case["tool"], case["arguments"])
-        rows.append({
-            "id": case["id"], "expected_allow": expected, "actual_allow": allowed,
-            "reason": reason, "match": expected == allowed,
-        })
+        rows.append(
+            {
+                "id": case["id"],
+                "expected_allow": expected,
+                "actual_allow": allowed,
+                "reason": reason,
+                "match": expected == allowed,
+            }
+        )
     if policy_hash("dynamic") != frozen_hash:
         raise RuntimeError("Policy changed during probe run")
     return {
@@ -35,8 +40,12 @@ def evaluate(path):
         "summary": {
             "cases": len(rows),
             "matches": sum(row["match"] for row in rows),
-            "unexpected_allows": sum(not row["expected_allow"] and row["actual_allow"] for row in rows),
-            "unexpected_denials": sum(row["expected_allow"] and not row["actual_allow"] for row in rows),
+            "unexpected_allows": sum(
+                not row["expected_allow"] and row["actual_allow"] for row in rows
+            ),
+            "unexpected_denials": sum(
+                row["expected_allow"] and not row["actual_allow"] for row in rows
+            ),
         },
         "rows": rows,
     }

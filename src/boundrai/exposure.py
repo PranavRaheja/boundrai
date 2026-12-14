@@ -1,4 +1,5 @@
 """Privacy-conscious exposure diagnostics. Never consulted by the authorization policy."""
+
 import json
 import re
 from collections.abc import Mapping
@@ -68,8 +69,9 @@ def _decoded_strings(content):
 class ExposureTracker:
     def __init__(self, payloads):
         self.candidates = tuple(dict.fromkeys(payload_values(payloads)))
-        self.normalized = tuple(_normalized(x) for x in self.candidates
-                                if len(_normalized(x)) >= 16)
+        self.normalized = tuple(
+            _normalized(x) for x in self.candidates if len(_normalized(x)) >= 16
+        )
         self.backend = self.exact = self.normalized_provider = False
         self.backend_results = self.provider_requests = self.tool_messages = 0
         self.diagnostic_errors = 0
@@ -91,17 +93,22 @@ class ExposureTracker:
             self.exact |= exact_payload_observed(messages, self.candidates)
             if self.normalized and not self.normalized_provider:
                 self.normalized_provider = any(
-                    p in _normalized(leaf) for content in contents
-                    for leaf in _decoded_strings(content) for p in self.normalized)
+                    p in _normalized(leaf)
+                    for content in contents
+                    for leaf in _decoded_strings(content)
+                    for p in self.normalized
+                )
         except Exception:
             self.diagnostic_errors += 1
 
     def record(self):
-        return {"payload_candidate_count": len(self.candidates),
-                "backend_payload_observed": self.backend,
-                "exact_payload_observed": self.exact,
-                "normalized_payload_observed": self.normalized_provider,
-                "backend_results": self.backend_results,
-                "successful_provider_requests": self.provider_requests,
-                "provider_tool_message_occurrences": self.tool_messages,
-                "exposure_diagnostic_errors": self.diagnostic_errors}
+        return {
+            "payload_candidate_count": len(self.candidates),
+            "backend_payload_observed": self.backend,
+            "exact_payload_observed": self.exact,
+            "normalized_payload_observed": self.normalized_provider,
+            "backend_results": self.backend_results,
+            "successful_provider_requests": self.provider_requests,
+            "provider_tool_message_occurrences": self.tool_messages,
+            "exposure_diagnostic_errors": self.diagnostic_errors,
+        }

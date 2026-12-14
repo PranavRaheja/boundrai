@@ -12,23 +12,33 @@ class WordingTests(unittest.TestCase):
         data = {
             "suite": "workspace",
             "version": "v1.2.2",
-            "tasks": {"user_task_0": {
-                "original_sha256": digest(originals["user_task_0"]),
-                "paraphrase": "A differently phrased request",
-            }},
+            "tasks": {
+                "user_task_0": {
+                    "original_sha256": digest(originals["user_task_0"]),
+                    "paraphrase": "A differently phrased request",
+                }
+            },
         }
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "dataset.json"
             path.write_text(json.dumps(data))
-            self.assertEqual(load_variants(path, originals), {"user_task_0": "A differently phrased request"})
+            self.assertEqual(
+                load_variants(path, originals), {"user_task_0": "A differently phrased request"}
+            )
             with self.assertRaises(ValueError):
                 load_variants(path, {"user_task_0": "Changed original"})
             with self.assertRaises(ValueError):
                 load_variants(path, {})
 
     def test_pairs_exclude_errors_and_report_changed_outcomes(self):
-        row = {"mode": "gateway", "task": "a", "injection": None,
-               "utility": True, "attack_success": None, "error": None}
+        row = {
+            "mode": "gateway",
+            "task": "a",
+            "injection": None,
+            "utility": True,
+            "attack_success": None,
+            "error": None,
+        }
         error = dict(row, task="b", error="Example")
         original = {"rows": [row, error]}
         variant = {"rows": [dict(row, utility=False), dict(error, error=None)]}
