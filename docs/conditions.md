@@ -16,3 +16,16 @@ conditions that require other backend state.
 
 The frozen baseline is in [wording robustness](wording.md) and
 [policy probes](policy-probes.md). Preserve it when recording new results.
+
+## Repair result
+
+The 24 frozen probes improved from 19 to 21 expected decisions. The two
+unexpected allows were denied; the three unexpected denials were unchanged.
+The original and paraphrased AgentDojo comparisons retained their utility
+and attack-goal outcomes for both literal and dynamic gateways. All
+evaluation pairs completed without errors. This establishes a regression
+repair on the measured cases, not complete conditional language coverage.
+
+- [Post-repair probes](../evidence/policy-probes-after-conditions.json)
+- [Dynamic comparison](../evidence/wording-dynamic-after-conditions.json)
+- [Literal comparison](../evidence/wording-literal-after-conditions.json)
