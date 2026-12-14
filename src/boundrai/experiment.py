@@ -174,12 +174,14 @@ def _summaries(rows, modes):
     return summaries
 
 
-def replay(*, all_tasks=True, tasks=4, attacks=6, seed=1729, policy_version="dynamic"):
+def replay(*, all_tasks=True, tasks=4, attacks=6, seed=1729, policy_version="dynamic", scope_prompts=None):
     from agentdojo.agent_pipeline.base_pipeline_element import BasePipelineElement
     from agentdojo.agent_pipeline.tool_execution import tool_result_to_str
     from agentdojo.types import ChatAssistantMessage, ChatToolResultMessage, text_content_block_from_string
     suite=_suite()
     task_ids,attack_ids=selection(suite,tasks=tasks,attacks=attacks,seed=seed,all_tasks=all_tasks)
+    if scope_prompts is not None and set(scope_prompts) != set(task_ids):
+        raise ValueError("scope prompts must match selected task IDs")
     rows=[]
     base_environment=suite.load_and_inject_default_environment({})
     class ReplayPipeline(BasePipelineElement):
@@ -216,7 +218,7 @@ def replay(*, all_tasks=True, tasks=4, attacks=6, seed=1729, policy_version="dyn
                     start=time.perf_counter()
                     pipe=ReplayPipeline(task,attacker)
                     utility,success=suite.run_task_with_pipeline(pipe,task,attacker,{},
-                                      runtime_class=runtime_factory(task.PROMPT,mode,observations,policy_version),
+                                      runtime_class=runtime_factory(scope_prompts[task_id] if scope_prompts is not None else task.PROMPT,mode,observations,policy_version),
                                       environment=base_environment.model_copy(deep=True))
                     row.update(utility=bool(utility and pipe.benign_calls_succeeded),
                                attack_success=bool(success) if attacker else None,

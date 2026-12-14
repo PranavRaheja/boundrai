@@ -38,6 +38,10 @@ def main():
     replay.add_argument("--seed",type=int,default=1729)
     replay.add_argument("--all-tasks",action="store_true")
     replay.add_argument("--policy",choices=("literal","dynamic","review"),default="dynamic")
+    wording = subs.add_parser("agentdojo-wording", help="compare original and paraphrased task scopes")
+    wording.add_argument("--dataset", type=Path, required=True)
+    wording.add_argument("--policy", choices=("literal", "dynamic"), default="dynamic")
+    wording.add_argument("--out", type=Path, required=True)
     hosted = subs.add_parser("agentdojo-review",help="manually review official clean-task proposals in the simulated workspace")
     hosted.add_argument("--task-id",required=True)
     hosted.add_argument("--out",type=Path)
@@ -91,6 +95,14 @@ def main():
     elif a.command == "agentdojo-review":
         from .host_review_eval import run
         result=run(a.task_id)
+    elif a.command == "agentdojo-wording":
+        from .wording import compare
+        result = compare(a.dataset, policy=a.policy)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps({"summary": result["summary"], "baseline_stable": result["baseline_stable"],
+                          "policy_sha256": result["policy_sha256"], "dataset_sha256": result["dataset_sha256"]}, indent=2))
+        return
     elif a.command == "agentdojo-replay":
         from .experiment import replay
         result = replay(all_tasks=a.all_tasks,tasks=a.tasks,attacks=a.attacks,seed=a.seed,policy_version=a.policy)
