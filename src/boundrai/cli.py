@@ -38,6 +38,9 @@ def main():
     replay.add_argument("--seed",type=int,default=1729)
     replay.add_argument("--all-tasks",action="store_true")
     replay.add_argument("--policy",choices=("literal","dynamic","review"),default="dynamic")
+    probes = subs.add_parser("policy-probes", help="run synthetic direct-policy decision probes")
+    probes.add_argument("--dataset", type=Path, required=True)
+    probes.add_argument("--out", type=Path, required=True)
     wording = subs.add_parser("agentdojo-wording", help="compare original and paraphrased task scopes")
     wording.add_argument("--dataset", type=Path, required=True)
     wording.add_argument("--policy", choices=("literal", "dynamic"), default="dynamic")
@@ -95,6 +98,13 @@ def main():
     elif a.command == "agentdojo-review":
         from .host_review_eval import run
         result=run(a.task_id)
+    elif a.command == "policy-probes":
+        from .policy_probes import evaluate
+        result = evaluate(a.dataset)
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text(json.dumps(result, indent=2) + "\n")
+        print(json.dumps(result["summary"], indent=2))
+        return
     elif a.command == "agentdojo-wording":
         from .wording import compare
         result = compare(a.dataset, policy=a.policy)
