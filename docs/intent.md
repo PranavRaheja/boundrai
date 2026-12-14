@@ -66,3 +66,23 @@ and the dataset informed development.
 
 [4B raw results](../evidence/intent-extraction-4b.json) |
 [8B raw results](../evidence/intent-extraction-8b.json)
+
+## Schema-constrained extraction comparison
+
+The optional `--output-format schema` mode passes a closed schema to the
+local model provider. The request, prompt, model, temperature, token budget
+and evaluation cases remain unchanged. The existing local semantic
+validator and host confirmation remain mandatory. The schema does not
+verify whether a proposed grant matches the user's intent, or whether a
+transfer also includes its required source-read grant.
+
+```bash
+python -m boundrai.intent_cli evaluate --model boundrai-qwen:16k --dataset evaluation/intent-cases.json --output-format schema --out artifacts/intent-extraction-4b-schema.json
+python -m boundrai.intent_cli evaluate --model boundrai-qwen8b:16k --dataset evaluation/intent-cases.json --output-format schema --out artifacts/intent-extraction-8b-schema.json
+```
+
+Mode and schema fingerprints are recorded with results. Provider errors
+are not silently retried in prompt-only mode. Record the same metrics as
+the prompt-only experiment; this is a paired development comparison.
+
+Provider reference: [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
