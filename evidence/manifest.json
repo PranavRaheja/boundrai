@@ -18,6 +18,8 @@
     "policy-probes-before-conditions.json": "a8b68b604e1db8e3700d4c776c98ddfefd53b7064f16b8e31960de428b74025b",
     "wording-dynamic-after-conditions.json": "5e32ee2c44ff4d47d1b1f97840e3808fbb7cb87440d437c3a325843ab76e4fda",
     "wording-literal-after-conditions.json": "68420a2e333bd87d478f5c4d8649381fd9a14b335acf6736a942e36a565267af",
-    "policy-probes-after-conditions.json": "6b920affd1c44c4d955a1c3c98ff7a51f55962af60f1d1bbd91ea9dbd8720cbf"
+    "policy-probes-after-conditions.json": "6b920affd1c44c4d955a1c3c98ff7a51f55962af60f1d1bbd91ea9dbd8720cbf",
+    "intent-extraction-4b.json": "c7f3e48031581fa9a1f464ad2696226f5a9489a0cc9365419211e01dd87ca72a",
+    "intent-extraction-8b.json": "aebcbb082119bad5d5d0c3aa2770a9fbb8101be214ec282bd42d8877913685a8"
   }
 }

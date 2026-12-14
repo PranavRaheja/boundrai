@@ -44,3 +44,25 @@ requires the full displayed digest. It then runs the existing LangGraph
 adapter using local inference. All tools remain simulated. A request to
 send a message or write a file cannot succeed without a separate approval;
 this demo does not grant such approvals.
+
+## Prompt-only extraction results
+
+| Model | Valid drafts | Exact drafts | Extra grants (valid drafts) | Missing grants (valid drafts) | Validation errors |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 4B Instruct | 23/24 | 15/24 | 0 | 8 | 1 |
+| Qwen3 8B | 15/24 | 14/24 | 1 | 1 | 9 |
+
+Both models completed 24 provider requests without provider errors. The
+4B model returned clarification instead of a ready draft for eight
+supported requests. Its single rejected draft tried to fetch a URL
+under an unverified condition. The 8B model returned two empty responses,
+five drafts missing a required source-read grant, one path outside the
+sandbox and one conditional fetch. Its one valid non-exact draft changed
+the requested filename from invoice.txt to notes/invoice.txt.
+
+These are extraction outcomes, not executed actions; a valid draft is
+still untrusted until host review. Invalid drafts are separately reported,
+and the dataset informed development.
+
+[4B raw results](../evidence/intent-extraction-4b.json) |
+[8B raw results](../evidence/intent-extraction-8b.json)
