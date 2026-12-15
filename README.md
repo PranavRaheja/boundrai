@@ -27,8 +27,9 @@ authorize its own calls.
 
 ## Results
 
-Official AgentDojo workspace replay: 40 development tasks and 14 injection
-goals, with a paired paraphrase experiment.
+AgentDojo v1.2.2 workspace: ground-truth tool-call replay on 40 development
+tasks and 14 injection goals, with a paired paraphrase experiment. These
+replays test authorization decisions, not live model susceptibility.
 
 | Defense | Attack goals achieved (original) | Attack goals achieved (paraphrased) |
 |---|---:|---:|
@@ -58,6 +59,8 @@ not outperform the allowlist.
 Python 3.12 is recommended. No API key is needed for the simulated demos.
 
 ```bash
+git clone https://github.com/PranavRaheja/boundrai.git
+cd boundrai
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
@@ -68,11 +71,11 @@ python scripts/verify_evidence.py
 ```
 
 For LangChain, LangGraph, MCP, Deep Agents and AgentDojo, install the
-[pinned optional dependencies](docs/reproduce.md). The local Ollama setup,
-replay commands, experiment settings and report generation are documented
-there as well.
+[pinned optional dependencies](docs/reproduce.md). See the
+[Ollama setup](docs/ollama.md) for local model inference and the
+[reproduction guide](docs/reproduce.md) for complete experiment commands.
 
-[Offline trial inspector](evidence/inspector.html) |
+[Offline trial inspector](evidence/inspector.html) (open locally) |
 [Raw evidence](evidence/manifest.json) |
 [Release notes](RELEASE_NOTES.md)
 
