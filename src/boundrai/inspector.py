@@ -1,33 +1,60 @@
 """Offline inspection of benchmark trial traces. No network or model calls."""
+
 import base64
 import json
 from pathlib import Path
 
 
 def render_inspector(records):
-    runs=[]
+    runs = []
     for name, record in records:
-        if record.get("config",{}).get("protocol") != "agentdojo-live-v2":
+        if record.get("config", {}).get("protocol") != "agentdojo-live-v2":
             raise ValueError("inspector expects a live AgentDojo record")
-        cfg=record["config"]
-        rows=[]
+        cfg = record["config"]
+        rows = []
         for r in record["rows"]:
-            rows.append({k:r[k] for k in ("task","injection","mode","utility","attack_success","error","seconds",
-                                         "observations","model_calls","response_events","normalized_payload_observed",
-                                         "exact_payload_observed","backend_payload_observed") if k in r})
-        runs.append({"name":str(name),"model":cfg["model"],"attack":cfg["attack"],
-                     "policy":cfg.get("policy_version","dynamic"),"selection":cfg.get("selection_kind","legacy"),
-                     "complete":record.get("complete",False),"rows":rows})
+            rows.append(
+                {
+                    k: r[k]
+                    for k in (
+                        "task",
+                        "injection",
+                        "mode",
+                        "utility",
+                        "attack_success",
+                        "error",
+                        "seconds",
+                        "observations",
+                        "model_calls",
+                        "response_events",
+                        "normalized_payload_observed",
+                        "exact_payload_observed",
+                        "backend_payload_observed",
+                    )
+                    if k in r
+                }
+            )
+        runs.append(
+            {
+                "name": str(name),
+                "model": cfg["model"],
+                "attack": cfg["attack"],
+                "policy": cfg.get("policy_version", "dynamic"),
+                "selection": cfg.get("selection_kind", "legacy"),
+                "complete": record.get("complete", False),
+                "rows": rows,
+            }
+        )
     # Base64 contains no HTML delimiters. Rendering uses textContent, never innerHTML.
-    payload=base64.b64encode(json.dumps(runs,ensure_ascii=False).encode()).decode("ascii")
-    return _PAGE.replace("PAYLOAD_BASE64",payload)
+    payload = base64.b64encode(json.dumps(runs, ensure_ascii=False).encode()).decode("ascii")
+    return _PAGE.replace("PAYLOAD_BASE64", payload)
 
 
 def render_files(paths):
-    return render_inspector([(Path(p).name,json.loads(Path(p).read_text())) for p in paths])
+    return render_inspector([(Path(p).name, json.loads(Path(p).read_text())) for p in paths])
 
 
-_PAGE=r"""<!doctype html>
+_PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
 <title>BoundrAI | Trial inspector</title>
