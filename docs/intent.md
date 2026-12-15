@@ -115,3 +115,5 @@ schema-to-generation implementation.
 [Evidence manifest](../evidence/manifest.json)
 
 Provider reference: [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs).
+
+![Valid and exact draft counts from the four local extraction runs](figures/intent-extraction.png)

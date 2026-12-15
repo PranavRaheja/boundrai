@@ -10,6 +10,8 @@
 - Evaluated four local model/output-mode configurations across 96
   extraction requests; recorded invalid and over-permissive drafts.
 - Added Ruff checks and expanded the regression suite to 129 tests.
+- Added reproducible figures, evidence checksum checks and a consolidated
+  reproduction guide.
 
 All 129 tests passed in the full local Python 3.12 environment before
 this documentation and version update. Prompt-only intent extraction

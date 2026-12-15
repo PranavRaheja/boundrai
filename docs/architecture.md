@@ -66,3 +66,31 @@ The MCP service is local stdio with a fixed simulated read-only scope. The agent
 in-process tool calls; the Deep Agents demo uses an ephemeral state backend. Neither is an OS sandbox.
 A real deployment needs authenticated identities, service credentials only behind the reference monitor,
 isolated model execution, a reviewed scope UI and protected audit storage.
+
+## Where authorization happens
+
+```mermaid
+flowchart TD
+    subgraph standalone[Standalone demo]
+        A[User request] --> B[Host or model draft]
+        B --> C[Host confirms scope]
+        C --> D[Document-reference gateway]
+        E[Agent proposal] --> D
+        D --> F[Simulated backend]
+    end
+    subgraph workspace[AgentDojo workspace]
+        P[Original task] --> Q[Fixed scope compiler]
+        Q --> R[Workspace argument policy]
+        V[Runtime tool proposal] --> R
+        R --> W[Benchmark backend]
+    end
+    D -->|Reviewed mutation| J[SQLite approval store]
+    R -->|Review policy| J
+    K[Trusted operator] --> J
+    J -->|Consume before dispatch| D
+    J -->|Consume before dispatch| R
+```
+
+The diagram shows the two paths separately because the reference vault is
+not a feature of the workspace adapter. The approval store is shared code,
+not a shared database across experiments.
